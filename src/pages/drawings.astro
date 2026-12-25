@@ -6,15 +6,18 @@ import { drawings } from '../data/drawings';
 
 <Base title="Drawings" description="Realistic drawings of everyday things by Noam Katzenelbogen, in graphite and colored pencil.">
   <section class="wrap draw-intro">
-    <h1>I work with AI. Then I pick up a pencil.</h1>
-    <p>I love drawing everyday things realistically: wrappers, glass, metal. It's how I practice looking closely.</p>
+    <h1>I love drawing objects realistically.</h1>
   </section>
   <div class="wrap exhibit">
-    {drawings.map((d, i) => (
-      <figure>
-        <Media file={d.file} alt={d.alt} zoom eager={i === 0} sizes="(min-width: 800px) 60vw, 100vw" />
-        <figcaption>{d.title}, {d.medium.toLowerCase()}</figcaption>
-      </figure>
+    {[1, 2, 3].map((column) => (
+      <div class="exhibit-col">
+        {drawings.filter((d) => d.column === column).map((d) => (
+          <figure>
+            <Media file={d.file} alt={d.alt} zoom eager={d === drawings[0]} sizes="(min-width: 700px) 340px, 45vw" />
+            <figcaption><strong>{d.title}</strong><span>{d.medium}</span></figcaption>
+          </figure>
+        ))}
+      </div>
     ))}
   </div>
 </Base>

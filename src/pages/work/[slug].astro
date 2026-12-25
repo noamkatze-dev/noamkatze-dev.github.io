@@ -69,6 +69,7 @@ const overviewLinks = hasOpening ? [] : links;
 
 <Base title={d.title} description={d.summary} image={ogImage} imageAlt={d.coverAlt} type="article" progress>
   <article>
+    <Toc headings={headings} />
     {opening && <ProjectHero opening={opening} links={links} />}
     {
       !hasOpening && (
@@ -134,8 +135,6 @@ const overviewLinks = hasOpening ? [] : links;
         )
       }
     </section>
-
-    <Toc headings={headings} />
 
     <div class="wrap prose">
       <Content components={mdxComponents} />
