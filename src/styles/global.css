@@ -2525,3 +2525,6 @@ ul.stats {
 .notice::backdrop { background: rgb(0 0 0 / 0.55); }
 .notice strong { display: block; margin-bottom: 6px; }
 .notice form { margin-top: 20px; }
+
+/* No single word left alone on the last line of the drawings card */
+.draw-side-text { text-wrap: balance; }
