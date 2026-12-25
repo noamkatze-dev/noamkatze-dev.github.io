@@ -52,7 +52,7 @@
 
   /* ---------- Scroll reveal (once; only for content below the fold) ---------- */
   if (!reduceMotion && 'IntersectionObserver' in window) {
-    var selector = '.projects > li, .home-section, .cs-section > .cs-text, .flow-item, .screens, .pairs, .persona, .process, .cta, .side-media, .cs-intro-media, .decision, .stats, .next, .about-block';
+    var selector = '.projects > li, .home-section, .cs-section > .cs-text, .flow-item, .screens, .persona, .process, .cta, .side-media, .cs-intro-media, .decision, .stats, .next, .about-block';
     var items = Array.prototype.slice.call(document.querySelectorAll(selector));
     var below = items.filter(function (el) {
       return el.getBoundingClientRect().top > window.innerHeight * 0.95;

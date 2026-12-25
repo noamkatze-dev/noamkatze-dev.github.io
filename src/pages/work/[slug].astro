@@ -5,6 +5,7 @@ import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
 import TodoText from '../../components/TodoText.astro';
+import Toc from '../../components/Toc.astro';
 import ProjectHero from '../../components/ProjectHero.astro';
 import { mdxComponents } from '../../components/mdx';
 import { findImage } from '../../lib/images';
@@ -22,7 +23,7 @@ export const getStaticPaths = (async () => {
 
 const { project, next } = Astro.props;
 const d = project.data;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 const prod = import.meta.env.PROD;
 
 // Social image: the cover, cropped to 1200×630.
@@ -46,14 +47,13 @@ const showRole = shown(d.role);
 const showOutcome = shown(d.outcome);
 const meta = [
   { label: 'Team', value: d.team },
-  { label: 'Timeframe', value: d.duration },
   { label: 'Tools', value: tools.join('\n') }, // one tool per line
   { label: 'Context', value: d.context },
 ].filter((m) => shown(m.value));
 const ordered = d.links.filter((l) => l.primary).concat(d.links.filter((l) => !l.primary));
 const links = ordered
   .map((l, i) => ({ label: l.label, url: l.url, todo: isTodoOnly(l.url), filled: i === 0 }))
-  .filter((l) => !l.todo || !prod);
+  .filter((l) => !l.todo);
 
 // Next project
 const nextHref = url('/work/' + next.id + '/');
@@ -67,7 +67,7 @@ const hasOpening = Boolean(opening);
 const overviewLinks = hasOpening ? [] : links;
 ---
 
-<Base title={d.title} description={d.summary} image={ogImage} imageAlt={d.coverAlt} type="article">
+<Base title={d.title} description={d.summary} image={ogImage} imageAlt={d.coverAlt} type="article" progress>
   <article>
     {opening && <ProjectHero opening={opening} links={links} />}
     {
@@ -134,6 +134,8 @@ const overviewLinks = hasOpening ? [] : links;
         )
       }
     </section>
+
+    <Toc headings={headings} />
 
     <div class="wrap prose">
       <Content components={mdxComponents} />

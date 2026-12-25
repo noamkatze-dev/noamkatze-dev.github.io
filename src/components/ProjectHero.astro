@@ -75,10 +75,7 @@ const rowSizes = o.phones ? '(min-width: 1100px) 18vw, 30vw' : '(min-width: 1100
     <div class="ph-text">
       <p class="ph-eyebrow">{o.eyebrow}</p>
       <h1 class="ph-headline">{o.headline}</h1>
-      <div class="ph-side">
-        <p class="ph-desc">{o.description}</p>
-        {hasTags && <p class="ph-tags">{tagLine}</p>}
-        {
+      {
           links.length > 0 && (
             <div class="buttons ph-buttons">
               {links.map((l) =>
@@ -97,6 +94,9 @@ const rowSizes = o.phones ? '(min-width: 1100px) 18vw, 30vw' : '(min-width: 1100
             </div>
           )
         }
+      <div class="ph-side">
+        <p class="ph-desc">{o.description}</p>
+        {hasTags && <p class="ph-tags">{tagLine}</p>}
       </div>
     </div>
 

@@ -96,8 +96,12 @@ export const skills: { name: string; proof: string; project: string; slug: strin
 export const tools: { group: string; items: string[] }[] = [
   { group: 'Design', items: ['Figma', 'Photoshop', 'Illustrator', 'InDesign'] },
   { group: 'Motion & video', items: ['After Effects', 'Premiere Pro', 'Animate'] },
-  { group: 'Prototyping & AI-assisted code', items: ['Base44', 'Vibe coding', 'JavaScript & Canvas, with AI', 'HTML & CSS, with AI', 'MediaPipe'] },
-  { group: 'AI', items: ['AI tools'] },
+  { group: 'Prototyping & AI-assisted code', items: ['Vibe coding', 'JavaScript & Canvas, with AI', 'HTML & CSS, with AI', 'MediaPipe'] },
+  { group: 'AI', items: [
+    'Claude: exploring design directions',
+    'Claude Code: turning concepts into functional, interactive interfaces',
+    'Base44: building the live Clarity prototype',
+  ] },
 ];
 
 export type TimelineItem = { period: string; title: string; org: string; detail?: string };
@@ -107,7 +111,7 @@ export const experience: TimelineItem[] = [
     period: '2026 – present',
     title: 'Product Designer',
     org: 'creative +, design studio',
-    detail: '[TODO: 2 to 3 lines of concrete design work done there]',
+    detail: 'I design website pages and digital interfaces for clients across industries, turning their needs into visual concepts. I use Figma, Claude and Claude Code to explore directions and build interactive interfaces.',
   },
 ];
 
@@ -116,6 +120,7 @@ export const education: TimelineItem[] = [
     period: '2022 – 2026',
     title: 'B.Des. Visual Communication, product design focus',
     org: 'University of Haifa',
+    detail: 'Final grade: 95',
   },
   { period: '2020 – 2021', title: 'Professional UX certification', org: 'BEX College' },
 ];

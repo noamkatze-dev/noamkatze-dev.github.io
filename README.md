@@ -74,7 +74,6 @@ Each case study is one file in `src/content/projects/`. The file name becomes th
 <Persona title="Data Analyst" photo="..." background={["...", "..."]} workflow={["..."]} goals={["..."]} />
 <Decisions> <Decision title="..." choice="..." why="..." tradeoff="..." /> </Decisions>   // numbered decision rows
 <Stats items={[{ value: "16", label: "images per session" }]} />                       // big numbers
-<Pairs dark> <WireframePair title="Scan" wireframe="..." final="..." wireframeAlt="..." finalAlt="..." /> </Pairs>
 <Checklist good={["What worked"]} bad={["What didn't"]} />
 <Cta href="https://..." label="Explore the feature" />
 ```
