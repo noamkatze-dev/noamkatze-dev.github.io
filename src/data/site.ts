@@ -97,11 +97,7 @@ export const tools: { group: string; items: string[] }[] = [
   { group: 'Design', items: ['Figma', 'Photoshop', 'Illustrator', 'InDesign'] },
   { group: 'Motion & video', items: ['After Effects', 'Premiere Pro', 'Animate'] },
   { group: 'Prototyping & AI-assisted code', items: ['Vibe coding', 'JavaScript & Canvas, with AI', 'HTML & CSS, with AI', 'MediaPipe'] },
-  { group: 'AI', items: [
-    'Claude: exploring design directions',
-    'Claude Code: turning concepts into functional, interactive interfaces',
-    'Base44: building the live Clarity prototype',
-  ] },
+  { group: 'AI', items: ['Claude', 'Claude Code', 'Base44'] },
 ];
 
 export type TimelineItem = { period: string; title: string; org: string; detail?: string };
