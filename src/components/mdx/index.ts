@@ -19,13 +19,11 @@ import Stats from './Stats.astro';
 import Swatches from './Swatches.astro';
 import Video from './Video.astro';
 import Screens from './Screens.astro';
-import WireframePair from './WireframePair.astro';
 import SideMedia from './SideMedia.astro';
 import IntroMedia from './IntroMedia.astro';
 import Phones from './Phones.astro';
 import Checklist from './Checklist.astro';
 import Cta from './Cta.astro';
-import Pairs from './Pairs.astro';
 
 export const mdxComponents = {
   SideMedia,
@@ -33,11 +31,9 @@ export const mdxComponents = {
   Phones,
   Checklist,
   Cta,
-  Pairs,
   Swatches,
   Video,
   Screens,
-  WireframePair,
   Figure,
   FigureGrid,
   Gallery,

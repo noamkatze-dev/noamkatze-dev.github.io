@@ -51,9 +51,7 @@ const projects = defineCollection({
     tagline: z.string().optional(), // optional poetic line under the title
     summary: z.string(), // one line: used on cards, in the header and as meta description
     context: z.string(), // e.g. "Academic project, University of Haifa"
-    year: z.union([z.string(), z.number()]),
-    duration: z.string(), // "Oct 2024 – Jan 2025"
-    role: z.string(), // the most important line on the page: what YOU did
+        role: z.string(), // the most important line on the page: what YOU did
     team: z.string(),
     tools: z.array(z.string()),
     tags: z.array(z.string()).default([]),

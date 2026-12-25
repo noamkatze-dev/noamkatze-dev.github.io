@@ -5,8 +5,6 @@ outcome: "A working interactive experience, live in the browser: personal gaze c
 teaser: A webcam eye-tracking experience exploring how we look at political images. Live in the browser.
 summary: "An interactive graduation project that uses webcam-based eye tracking to explore how people look at political images: what they focus on, what they avoid, and how they respond."
 context: Graduation project, B.Des. Visual Communication, University of Haifa
-year: 2026
-duration: "[TODO: dates]"
 role: Solo project. I defined the research question, designed the experience and its visual system, and built the eye tracking, calibration and analysis views in JavaScript, working with AI tools.
 team: Solo project
 tools:
@@ -14,7 +12,7 @@ tools:
   - JavaScript and Canvas, HTML and CSS
   - "[TODO: Figma or other design tools]"
 tags: [Research tool, Data visualization, Computer vision, Code prototype]
-order: 2
+order: 3
 discipline: UX/UI
 cover: 250ms/cover.jpg
 card: 250ms/card.jpg
@@ -57,19 +55,24 @@ opening:
   alt="Screen recording of the 250ms landing screen: a red headline over a drifting sky crossed by a thin red grid."
 />
 
-## 250ms
 
-What your eyes reveal before you've decided what you think.
-
-An interactive experience about visual attention and political imagery. Using only a webcam, it follows where viewers look as political photographs appear, then visualizes their gaze paths, fixations and heatmaps, to explore how these images may shape the way we perceive reality. I designed and built it on my own.
+<IntroMedia
+  video="250ms/landing"
+  width={796}
+  alt="Screen recording of the 250ms landing screen: a red headline over a drifting sky crossed by a thin red grid."
+/>
 
 ## The question
+
+What your eyes reveal before you've decided what you think.
 
 Political imagery surrounds us daily, in the news, on social media and in campaigns, shaping how we perceive reality. We usually ask what people *think* about these images.
 
 I wanted to ask a different question: how do we *look* at them? Our eyes choose where to land, what to linger on and what to avoid, before we've decided what we think.
 
-## How it works
+## The concept
+
+An interactive experience about visual attention and political imagery, built to explore how these images may shape the way we perceive reality.
 
 With nothing but a webcam and real-time facial-landmark detection, the system calibrates to each viewer's gaze, then estimates where they look while they view a set of political photographs, recording fixations, saccades and attention density.
 
@@ -81,20 +84,11 @@ With nothing but a webcam and real-time facial-landmark detection, the system ca
   ]}
 />
 
-## Work process
+## The experience
 
-<Steps
-  items={[
-    "Concept & research",
-    "Technical feasibility",
-    "UX flow & wireframing",
-    "Visual design system",
-    "Build & calibration",
-    "Iteration & refinement",
-  ]}
-/>
+Here is how a session unfolds.
 
-## Calibration
+### Calibration
 
 <SideMedia
   video="250ms/calibration"
@@ -103,7 +97,7 @@ With nothing but a webcam and real-time facial-landmark detection, the system ca
 
 Before any data is collected, the viewer completes a 9-point calibration, holding their gaze on each point while the system builds a personal map between iris position and screen coordinates.
 
-## The viewing session
+### Viewing
 
 <SideMedia
   video="250ms/viewing-session"
@@ -112,7 +106,7 @@ Before any data is collected, the viewer completes a 9-point calibration, holdin
 
 The system records what the eyes do naturally: fixations, scanpaths, first glance and attention density. Age, gender and location are logged too, so viewers can be compared later.
 
-## Gaze analysis modes
+### Analysis
 
 <SideMedia
   video="250ms/analysis-modes"
@@ -121,7 +115,7 @@ The system records what the eyes do naturally: fixations, scanpaths, first glanc
 
 The same session, reconstructed several ways: fixations, saccades, scanpath, heatmap and first fixation. [TODO: the original text said six modes but listed five; confirm the sixth or correct the count]
 
-## The political arc
+### The political arc
 
 <SideMedia
   video="250ms/political-arc"
@@ -130,7 +124,7 @@ The same session, reconstructed several ways: fixations, saccades, scanpath, hea
 
 Each region a viewer's gaze lingers on is mapped to a rough position on a left-right arc, based on who occupies that region. It is deliberately presented as an artistic, conceptual interpretation, not a scientific measurement, and the screen says so.
 
-## Compare
+### Compare
 
 <SideMedia
   file="250ms/compare.png"
@@ -139,13 +133,13 @@ Each region a viewer's gaze lingers on is mapped to a rough position on a left-r
 
 A comparison view filters sessions side by side by gender, age range or location, and a dashboard surfaces aggregate patterns, turning individual gaze data into something that can be studied at scale.
 
-## Design system
+## Design and decisions
 
 The sky is where the eye rests between charged images. Clouds ask nothing of you, take no side and provoke no feeling. That innocence is the point: it is the exact opposite of looking at a political image, which is never neutral.
 
 Over that calm backdrop sits a thin red grid and deep red type, the visual language of surveillance and lab instruments.
 
-## Key decisions
+### Key decisions
 
 <Decisions>
   <Decision
@@ -170,7 +164,7 @@ Over that calm backdrop sits a thin red grid and deep red type, the visual langu
 
 <Cta href="https://noamkatze-dev.github.io/250ms/" label="Try it live" />
 
-## Data, consent and privacy
+## Privacy
 
 [TODO: consent flow, what is stored, where, whether it is anonymized]
 

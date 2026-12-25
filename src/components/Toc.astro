@@ -9,24 +9,35 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
 
 {
   items.length > 1 && (
-    <nav class="toc" aria-labelledby="toc-title">
-      <div class="toc-inner">
-        <h2 class="label" id="toc-title">On this page</h2>
+    <nav class="toc" aria-label="On this page">
+      <details class="wrap toc-inner" open>
+        <summary>On this page</summary>
         <ol>
           {items.map((h) => (
-            <li>
-              <a href={`#${h.slug}`} data-toc-link={h.slug}>
-                {h.text}
-              </a>
-            </li>
+            <li><a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a></li>
           ))}
         </ol>
-      </div>
+      </details>
     </nav>
   )
 }
 
 <script>
+  // Phones: a closed dropdown that shuts after a choice. Wider screens: always open.
+  const box = document.querySelector<HTMLDetailsElement>('.toc details');
+  if (box) {
+    const phone = window.matchMedia('(max-width: 699px)');
+    const sync = () => (box.open = !phone.matches);
+    phone.addEventListener('change', sync);
+    sync();
+    box.addEventListener('click', (e) => {
+      if (phone.matches && (e.target as HTMLElement).closest('a')) box.open = false;
+    });
+    box.addEventListener('keydown', (e) => {
+      if (phone.matches && e.key === 'Escape') { box.open = false; box.querySelector('summary')?.focus(); }
+    });
+  }
+
   // Highlight the section currently being read.
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
   const sections = links
