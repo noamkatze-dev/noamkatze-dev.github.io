@@ -26,7 +26,7 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
   // Phones: a closed dropdown that shuts after a choice. Wider screens: always open.
   const box = document.querySelector<HTMLDetailsElement>('.toc details');
   if (box) {
-    const phone = window.matchMedia('(max-width: 699px)');
+    const phone = window.matchMedia('(max-width: 999px)');
     const sync = () => (box.open = !phone.matches);
     phone.addEventListener('change', sync);
     sync();
