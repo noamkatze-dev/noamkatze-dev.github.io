@@ -2560,3 +2560,5 @@ ul.stats {
   .toc details:not([open]) summary { margin-left: auto; }
   .toc details:not([open]) summary::after { margin-right: 2px; }
 }
+/* Contact popup: the buttons stay put when "Copy address" turns into "Copied". */
+.contact-pop .btn { width: min(100%, 250px); margin-inline: auto; }
