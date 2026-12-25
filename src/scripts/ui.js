@@ -183,6 +183,26 @@
     });
   }
 
+  /* ---------- 250ms needs a computer: on phones, say so instead of opening it ---------- */
+  var phone = window.matchMedia('(max-width: 699px), (max-height: 500px) and (pointer: coarse)');
+  var notice = null;
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href^="https://noamkatze-dev.github.io/250ms"]') : null;
+    if (!link || !phone.matches) return;
+    e.preventDefault();
+    if (!notice) {
+      notice = document.createElement('dialog');
+      notice.className = 'notice';
+      notice.setAttribute('aria-labelledby', 'notice-text');
+      notice.innerHTML =
+        '<p id="notice-text"><strong>250ms works on a computer.</strong> It uses your webcam to follow your eyes and doesn\u2019t work on phones yet. Please open it on a desktop or laptop.</p>' +
+        '<form method="dialog"><button class="btn">Got it</button></form>';
+      document.body.appendChild(notice);
+    }
+    if (typeof notice.showModal === 'function') notice.showModal();
+    else window.alert(notice.querySelector('p').textContent);
+  });
+
   /* ---------- Click-to-load embeds ---------- */
   document.querySelectorAll('[data-embed-load]').forEach(function (btn) {
     btn.addEventListener('click', function () {

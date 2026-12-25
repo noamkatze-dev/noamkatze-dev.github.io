@@ -2516,3 +2516,9 @@ ul.stats {
   .draw-side-art { width: 100%; }
   .draw-side-text { padding-inline: 4px; }
 }
+
+/* ---------- Phone notice (250ms) ---------- */
+.notice { width: min(340px, calc(100vw - 40px)); padding: 28px 24px; border: 0; border-radius: 16px; background: var(--c-bg); color: var(--c-text); text-align: center; line-height: 1.6; }
+.notice::backdrop { background: rgb(0 0 0 / 0.55); }
+.notice strong { display: block; margin-bottom: 6px; }
+.notice form { margin-top: 20px; }
