@@ -23,11 +23,17 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
 }
 
 <script>
-  // Phones: a closed dropdown that shuts after a choice. Wider screens: always open.
+  // Phones: a closed dropdown that shuts after a choice. Wider screens: open, unless the visitor collapsed it.
   const box = document.querySelector<HTMLDetailsElement>('.toc details');
   if (box) {
     const phone = window.matchMedia('(max-width: 999px)');
-    const sync = () => (box.open = !phone.matches);
+    // The choice is remembered across projects. Storage can be unavailable, so it is optional.
+    const collapsed = () => { try { return localStorage.getItem('toc') === 'closed'; } catch { return false; } };
+    const sync = () => (box.open = !phone.matches && !collapsed());
+    box.addEventListener('toggle', () => {
+      if (phone.matches) return;
+      try { localStorage.setItem('toc', box.open ? 'open' : 'closed'); } catch {}
+    });
     phone.addEventListener('change', sync);
     sync();
     box.addEventListener('click', (e) => {
