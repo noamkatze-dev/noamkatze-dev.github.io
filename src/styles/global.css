@@ -2554,3 +2554,8 @@ ul.stats {
 .toc-collapse button:hover { color: var(--c-text); }
 .toc-collapse span { width: 7px; height: 7px; margin-right: 2px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(2px) rotate(225deg); }
 @media (max-width: 999px) { .toc-collapse { display: none !important; } }
+/* Collapsed: the toggle stays on the right, with its arrow where the open one was. */
+@media (min-width: 1000px) {
+  .toc details:not([open]) summary { margin-left: auto; }
+  .toc details:not([open]) summary::after { margin-right: 2px; }
+}
