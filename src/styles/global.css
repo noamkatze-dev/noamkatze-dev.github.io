@@ -2528,3 +2528,13 @@ ul.stats {
 
 /* No single word left alone on the last line of the drawings card */
 .draw-side-text { text-wrap: balance; }
+
+/* ---------- Contact pop-up ---------- */
+.contact-pop { width: min(420px, calc(100vw - 32px)); padding: 44px 28px 32px; border: 0; border-radius: 18px; background: var(--c-bg); color: var(--c-text); text-align: center; box-shadow: 0 30px 70px -20px rgb(0 0 0 / 0.35); }
+.contact-pop::backdrop { background: rgb(0 0 0 / 0.45); }
+.contact-pop h2 { font-size: var(--fs-h2); font-weight: 500; text-transform: uppercase; }
+.contact-pop-email { margin-top: 10px; font-size: 15px; overflow-wrap: anywhere; }
+.contact-pop-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+.contact-pop-links { display: flex; justify-content: center; gap: 24px; margin-top: 24px; font-size: 13px; }
+.contact-pop-close { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; background: none; color: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
+.contact-pop button.btn { font-family: inherit; cursor: pointer; }

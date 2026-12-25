@@ -40,3 +40,18 @@ const cvHref = url(site.cv);
     </a>
   </div>
 </footer>
+
+<!-- Opened by the Contact link in the header (src/scripts/ui.js). Without JS the link scrolls to the footer. -->
+<dialog class="contact-pop" aria-labelledby="contact-pop-title">
+  <form method="dialog"><button class="contact-pop-close" aria-label="Close">&times;</button></form>
+  <h2 id="contact-pop-title">Let's talk</h2>
+  <p class="contact-pop-email">{site.email}</p>
+  <div class="contact-pop-actions">
+    <a class="btn" href={mailto}>Send an email</a>
+    <button type="button" class="btn btn-outline" data-copy={site.email} aria-live="polite">Copy address</button>
+  </div>
+  <p class="contact-pop-links">
+    <a href={site.linkedin} target="_blank" rel="me noopener">LinkedIn ↗</a>
+    {hasCv && <a href={cvHref} target="_blank" rel="noopener">View CV ↗</a>}
+  </p>
+</dialog>

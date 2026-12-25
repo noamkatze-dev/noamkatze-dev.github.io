@@ -19,7 +19,7 @@ export const site = {
 
 export const hero = {
   headline: 'Product designer for complex systems.',
-  support: 'I turn complex data and workflows into clear, trustworthy interfaces.',
+  support: 'I start with the problem, not the pixels.',
 };
 
 /** Short introduction on Home. It links to the About page. */

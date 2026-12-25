@@ -203,6 +203,30 @@
     else window.alert(notice.querySelector('p').textContent);
   });
 
+  /* ---------- Contact pop-up ---------- */
+  var contact = document.querySelector('.contact-pop');
+  if (contact && typeof contact.showModal === 'function') {
+    var copy = contact.querySelector('[data-copy]');
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest ? e.target.closest('.site-header a[href="#contact"]') : null;
+      if (!link) return;
+      e.preventDefault();
+      if (copy) copy.textContent = 'Copy address';
+      contact.showModal();
+    });
+    contact.addEventListener('click', function (e) {
+      if (e.target === contact) contact.close();
+    });
+    if (copy) {
+      copy.addEventListener('click', function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(copy.getAttribute('data-copy')).then(function () {
+          copy.textContent = 'Copied';
+        });
+      });
+    }
+  }
+
   /* ---------- Click-to-load embeds ---------- */
   document.querySelectorAll('[data-embed-load]').forEach(function (btn) {
     btn.addEventListener('click', function () {
