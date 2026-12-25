@@ -2546,10 +2546,11 @@ ul.stats {
   .toc summary::-webkit-details-marker { display: none; }
   .toc summary::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
   .toc summary:hover { color: var(--c-text); }
-  .toc details[open] summary { position: absolute; top: 50%; right: var(--toc-edge, 0px); transform: translateY(-50%); width: 28px; height: 28px; justify-content: center; font-size: 0; gap: 0; }
-  .toc details[open] summary::after { transform: translateY(2px) rotate(225deg); }
-  .toc details[open] ol { margin-right: 44px; }
+  /* Open: the collapse arrow is the last item of the row, so it gets the same gap and ends on the grid line. */
+  .toc details[open] summary { display: none; }
 }
-@media (min-width: 1000px) and (max-width: 1099px) {
-  .toc details[open] summary { right: var(--pad); }
-}
+.toc-collapse { display: flex; }
+.toc-collapse button { display: flex; align-items: center; justify-content: flex-end; margin-left: -12px; padding: 0 0 0 12px; border: 0; background: none; color: #777; cursor: pointer; }
+.toc-collapse button:hover { color: var(--c-text); }
+.toc-collapse span { width: 7px; height: 7px; margin-right: 2px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(2px) rotate(225deg); }
+@media (max-width: 999px) { .toc-collapse { display: none !important; } }
