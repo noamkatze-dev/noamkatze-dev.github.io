@@ -647,7 +647,7 @@ mark.todo {
   .hero-title {
     max-width: calc(442 * var(--u));
     line-height: 1.2;
-    text-wrap: wrap;
+    text-wrap: balance;
   }
   .hero-support {
     margin-top: calc(27 * var(--u));
