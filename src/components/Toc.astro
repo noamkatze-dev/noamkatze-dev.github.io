@@ -16,6 +16,9 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
           {items.map((h) => (
             <li><a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a></li>
           ))}
+          <li class="toc-collapse">
+            <button type="button" aria-label="Collapse the contents bar"><span aria-hidden="true"></span></button>
+          </li>
         </ol>
       </details>
     </nav>
@@ -36,6 +39,10 @@ const items = Astro.props.headings.filter((h) => h.depth === 2);
     });
     phone.addEventListener('change', sync);
     sync();
+    box.querySelector('.toc-collapse button')?.addEventListener('click', () => {
+      box.open = false;
+      box.querySelector('summary')?.focus();
+    });
     box.addEventListener('click', (e) => {
       if (phone.matches && (e.target as HTMLElement).closest('a')) box.open = false;
     });
