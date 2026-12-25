@@ -11,7 +11,6 @@ import { bindLast } from '../lib/todo.mjs';
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 // The original round portrait, used as-is (no crop or zoom).
 const portrait = await findImage('about/portrait.jpg');
-const drawThumb = await findImage('drawings/twix.jpg');
 const portraitAlt = 'Portrait of ' + site.name;
 const support = bindLast(hero.support);
 const paragraphs = aboutTeaser.map((p) => bindLast(p));
@@ -43,11 +42,6 @@ const aboutHref = url('/about/');
       </div>
     </div>
     <a class="draw-side" href={url('/drawings/')}>
-      {drawThumb && (
-        <span class="draw-side-art">
-          <Picture src={drawThumb} alt="" widths={[200, 400]} sizes="200px" formats={['avif', 'webp']} />
-        </span>
-      )}
       <span class="draw-side-text">
         With all my work in AI, I also love going back to working by hand.
         <span class="draw-side-cta">See how <span class="arrow" aria-hidden="true">→</span></span>

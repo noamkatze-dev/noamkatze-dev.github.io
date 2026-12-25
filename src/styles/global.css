@@ -2504,17 +2504,15 @@ ul.stats {
 }
 
 /* ---------- Home: small card on the side that leads to the drawings ---------- */
-.draw-side { display: flex; align-items: center; gap: 14px; max-width: 340px; padding: 10px 16px 10px 10px; background: var(--c-bg); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 14px 34px -14px rgb(0 0 0 / 0.32); font-size: 12px; line-height: 1.55; text-align: left; text-decoration: none; transition: transform 350ms var(--ease), box-shadow 350ms var(--ease); }
-.draw-side-art { flex: none; width: 74px; }
-.draw-side-art img { display: block; width: 100%; height: auto; }
+.draw-side { display: flex; align-items: center; gap: 12px; max-width: 280px; padding: 14px 18px; background: var(--c-bg); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 14px 34px -14px rgb(0 0 0 / 0.32); font-size: 12px; line-height: 1.55; text-align: left; text-decoration: none; transition: transform 350ms var(--ease), box-shadow 350ms var(--ease); }
 .draw-side-text { display: block; }
 .draw-side-cta { display: block; margin-top: 8px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
 .draw-side:hover, .draw-side:focus-visible { transform: rotate(0deg) translateY(-4px); box-shadow: 0 2px 5px rgb(0 0 0 / 0.1), 0 26px 46px -18px rgb(0 0 0 / 0.38); }
 .draw-side:hover .arrow { transform: translateX(5px); }
 @media (min-width: 1100px) {
-  .draw-side { position: absolute; right: 0; top: calc(112 * var(--u)); flex-direction: column; align-items: stretch; width: clamp(150px, calc(185 * var(--u)), 210px); padding: 10px 10px 16px; transform: rotate(3deg); }
-  .draw-side-art { width: 100%; }
-  .draw-side-text { padding-inline: 4px; }
+  .draw-side { position: absolute; right: 0; top: calc(235 * var(--u)); flex-direction: column; align-items: stretch; gap: 0; width: clamp(140px, calc(160 * var(--u)), 172px); padding: 16px 14px; font-size: 11px; line-height: 1.45; transform: rotate(3deg); }
+  .draw-side-text { padding-inline: 0; }
+  .draw-side-cta { margin-top: 5px; }
 }
 
 /* ---------- Phone notice (250ms) ---------- */
