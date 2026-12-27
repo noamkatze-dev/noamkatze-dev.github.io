@@ -13,11 +13,12 @@ interface Props {
   file?: string;
   video?: string;
   alt: string;
+  credit?: string;
   wide?: boolean;
   autoplay?: boolean;
   radius?: number;
 }
-const { file, video, alt, wide = false, autoplay = true, radius = 0 } = Astro.props;
+const { file, video, alt, credit, wide = false, autoplay = true, radius = 0 } = Astro.props;
 const kind = wide ? 'side-media side-media--wide media-r' : 'side-media media-r';
 const frameStyle = '--r: ' + radius;
 const imageFile = file ?? '';
@@ -26,4 +27,5 @@ const sizes = '(min-width: 1100px) 56vw, 100vw';
 
 <figure class={kind} style={frameStyle}>
   {video ? <VideoMedia src={video} label={alt} autoplay={autoplay} /> : <Media file={imageFile} alt={alt} sizes={sizes} zoom />}
+  {credit && <figcaption class="media-credit">{credit}</figcaption>}
 </figure>
