@@ -29,6 +29,7 @@ const projects = defineCollection({
       .object({
         eyebrow: z.string(),
         headline: z.string(),
+        credit: z.string().optional(), // photo credit under the opening visual
         description: z.string(),
         tags: z.array(z.string()).default([]),
         phones: z.boolean().default(false), // several images shown as a row of phone screens
