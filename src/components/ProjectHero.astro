@@ -25,6 +25,7 @@ interface Props {
   opening: {
     eyebrow: string;
     headline: string;
+    credit?: string;
     description: string;
     tags: string[];
     phones: boolean;
@@ -133,6 +134,7 @@ const rowSizes = o.phones ? '(min-width: 1100px) 18vw, 30vw' : '(min-width: 1100
           )
         }
       </div>
+      {o.credit && <p class="ph-credit">{o.credit}</p>}
     </div>
   </div>
 </header>
