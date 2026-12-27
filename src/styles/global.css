@@ -2564,4 +2564,4 @@ ul.stats {
 .contact-pop .btn { width: min(100%, 250px); margin-inline: auto; }
 /* Photo credits */
 .ph-credit { margin-top: 10px; font-size: 11px; color: #777; }
-.prose .photo-credits { margin-top: 48px; font-size: 11px; color: #777; }
+.media-credit { margin-top: 10px; font-size: 11px; color: #777; }
